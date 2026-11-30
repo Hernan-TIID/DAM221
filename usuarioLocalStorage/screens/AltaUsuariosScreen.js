@@ -1,9 +1,24 @@
 import React, { useState } from 'react';
 import {View,SafeAreaView,Text,TextInput,Pressable,StyleSheet,} from 'react-native';
+import { registrarUsuario } from '../services/usuarioService';
 
 export default function App() {
   const [nombre, setNombre] = useState('');
   const [edad, setEdad] = useState('');
+  const guardarUsuario = () => {
+
+    if (nombre.trim() === '' || edad.trim() === '') {
+        Alert.alert('Aviso', 'Completa todos los campos');
+        return;
+    }
+
+    registrarUsuario(nombre, edad);
+
+    Alert.alert('Correcto', 'Usuario registrado');
+
+    setNombre('');
+    setEdad('');
+};
 
   return (
     <SafeAreaView style={styles.container}>
@@ -29,7 +44,7 @@ export default function App() {
           onChangeText={setEdad}
         />
 
-        <Pressable style={styles.boton}>
+        <Pressable style={styles.boton}onPress={guardarUsuario} >
           <Text style={styles.textoBoton}>
             Agregar Usuario
           </Text>

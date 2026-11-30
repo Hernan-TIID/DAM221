@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { SafeAreaView,View,Text,StyleSheet,Pressable,Modal,} from 'react-native';
+import { Alert,SafeAreaView,View,Text,StyleSheet,Pressable,Modal,} from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
+import { borrarUsuario } from '../services/usuariosService';
+import { FadeSpec } from 'expo-router/build/react-navigation/bottom-tabs/TransitionConfigs/TransitionSpecs.js';
 
 export default function DetalleUsuarioScreen() {
 
@@ -15,9 +17,19 @@ const actualizarUsuario=()=>{
 
 
   // Confirmar la eliminación
-  const confirmarEliminacion = () => {
-    console.log('Eliminar usuario:', id);
-    setModalVisible(false);
+  const confirmarEliminacion = async() => {
+    try
+    {
+      await borrarUsuario(id);
+      setModalVisible(false);
+      Alert.alert('Usuario eliminado');
+      router.back();
+    }
+    catch(error)
+    {
+      setModalVisible(false);
+      Alert.alert('Error',error.message);
+    }
   };
 
 

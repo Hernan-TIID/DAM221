@@ -1,14 +1,30 @@
-import React from 'react';
+import {React, useState, useCallback  } from 'react';
 import {SafeAreaView,View,Text,FlatList,StyleSheet, Pressable,} from 'react-native';
-import { router } from 'expo-router';
-
+import { router, useFocusEffect} from 'expo-router';
+import { listaUsuarios } from '../services/usuariosService';
 
 export default function ConsultaUsuariosScreen() {
 
-  const usuarios = [
-    { id: '1', nombre: 'Isay Guerra', edad: 22 },
-    { id: '2', nombre: 'Ana López', edad: 19 },
-  ];
+  const [usuarios,setUsuarios] = useState([]);
+  const cargarUsuarios = async()=>
+  {
+    try
+    {
+      const lista = await listaUsuarios();
+      setUsuarios(lista);
+    }
+    catch(error)
+    {
+      console.error('Error al cargar usuarios', error);
+    }
+  };
+  useFocusEffect
+  (
+    useCallback(()=>
+  {
+    cargarUsuarios();
+  },[])
+  );
 
   const renderTarjeta = ({ item }) => (
     
@@ -35,7 +51,7 @@ export default function ConsultaUsuariosScreen() {
 
       <FlatList
         data={usuarios}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={renderTarjeta}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 20 }}
