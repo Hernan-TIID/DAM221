@@ -31,6 +31,7 @@
           <TextInput
             style={styles.input}
             placeholder="Nombre del usuario"
+            placeholderTextColor="#9CA3AF"
             value={nombre}
             onChangeText={setNombre}
           />
@@ -38,6 +39,7 @@
           <TextInput
             style={styles.input}
             placeholder="Edad del usuario"
+            placeholderTextColor="#9CA3AF"
             keyboardType="numeric"
             value={edad}
             onChangeText={setEdad}
